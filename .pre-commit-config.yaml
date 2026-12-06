@@ -1,0 +1,95 @@
+files: ^demo/crcg_demo/
+repos:
+  # Built-in Hooks for file formats and white space
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+  # Black python code formatter
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.3.1
+    hooks:
+      - id: black
+        language_version: python3.14
+        args: ['--line-length=88']
+  # pip-audit checks for insecure libraries
+  - repo: https://github.com/pypa/pip-audit
+    rev: v2.10.0
+    hooks:
+      - id: pip-audit
+        args: ["--ignore-vuln",""]
+        verbose: true
+        log_file: ./demo/crcg_demo/reports/pip-audit.txt
+  # flake8 is a python linter that checks for code errors
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        args: ['--max-line-length=89', '--ignore=W503']
+        additional_dependencies: [flake8-docstrings]
+  # isort reorders import statements in a consistent way
+  - repo: https://github.com/pycqa/isort
+    rev: 8.0.1
+    hooks:
+      - id: isort
+  # pylint is a linter that checks for code smells
+  - repo: https://github.com/PyCQA/pylint
+    rev: v4.0.5
+    hooks:
+      - id: pylint
+        args: ['--disable=E0401,R0903,R0902,W0105']
+        verbose: true
+        log_file: ./crcg_demo/reports/pylint.txt
+  # mypy performs type checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.19.1
+    hooks:
+      - id: mypy
+        verbose: true
+        log_file: ./demo/crcg_demo/reports/mypy.txt
+  # bandit scans for common security problems in python code
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        verbose: true
+        log_file: ./demo/crcg_demo/reports/bandit.txt
+  # vulture scans for unused code
+  - repo: https://github.com/jendrikseipp/vulture
+    rev: v2.15
+    hooks:
+      - id: vulture
+        pass_filenames: true
+        args: ['--min-confidence=100']
+        verbose: true
+        log_file: ./backend/too_alerts/reports/vulture.txt
+  # ruff is a linter and a formatter
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.15.6
+    hooks:
+      # Run the linter.
+      - id: ruff-check
+      # Run the formatter.
+      - id: ruff-format
+  - repo: https://github.com/semgrep/pre-commit
+    rev: 'v1.156.0'
+    hooks:
+      - id: semgrep
+        entry: semgrep
+        verbose: true
+        log_file: ./demo/crcg_demo/reports/semgrep.txt
+        # Replace <SEMGREP_RULESET_URL> with your custom rule source
+        # or see https://semgrep.dev/explore to select a ruleset and copy its URL
+        #args: ['--config', '<SEMGREP_RULESET_URL>', '--error', '--skip-unknown-extensions']
+  - repo: local
+    hooks:
+      - id: ai-code-review
+        name: ai-code-review
+        entry: ./demo/crcg_demo/review/code_review.sh
+        language: script
+
