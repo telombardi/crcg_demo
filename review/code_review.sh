@@ -1,11 +1,11 @@
 #!/bin/sh
 
 report_dir="report_$(date "+%Y-%m-%d_%H-%M-%S")"
-output_dir="./backend/too_alerts/reports/$report_dir"
+output_dir="/home/admin/demo/crcg_demo/reports/$report_dir"
 mkdir -p "$output_dir"
 
 # Move text files to new report folders
-mv ./backend/too_alerts/reports/*.txt "$output_dir"
+mv /home/admin/demo/crcg_demo/reports/*.txt "$output_dir"
 
 # Find all modified Python files
 FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$')
