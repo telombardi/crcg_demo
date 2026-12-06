@@ -1,1 +1,11 @@
 pre-commit
+black
+ruff
+semgrep
+pylint
+mypy
+flake8
+bandit
+vulture
+pip-audit
+isort
