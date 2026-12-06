@@ -1,4 +1,4 @@
-files: ^demo/crcg_demo/
+files: ^demo/crcg_demo/src/crcg_demo/
 repos:
   # Built-in Hooks for file formats and white space
   - repo: https://github.com/pre-commit/pre-commit-hooks
